@@ -2423,5 +2423,23 @@
     "status": "posted",
     "created": "2026-11-28T09:32:55.774Z",
     "postedAt": "2026-11-28T09:33:10.670Z"
+  },
+  {
+    "contentId": "a5mjkgveubxekjbom9ewzh9se",
+    "source": "dmmtv",
+    "variant": "other",
+    "title": "東京リベンジャーズ2 血のハロウィン編 -運命-",
+    "body": "運命って付くタイトル、もう覆らない結末が待ってる気がして身構える。",
+    "imageUrl": "",
+    "url": "https://al.dmm.com/?lurl=https%3A%2F%2Ftv.dmm.com%2Fvod%2Fdetail%2F%3Ftitle%3Da5mjkgveubxekjbom9ewzh9se%26season%3Da5mjkgveubxekjbom9ewzh9se&af_id=peeyew-990&ch=api",
+    "category": "映画",
+    "reviewAverage": 5,
+    "reviewCount": 1,
+    "genres": [
+      "映画"
+    ],
+    "status": "posted",
+    "created": "2026-11-28T18:40:34.978Z",
+    "postedAt": "2026-11-28T18:40:47.635Z"
   }
 ]
