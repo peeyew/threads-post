@@ -2523,5 +2523,23 @@
     "status": "posted",
     "created": "2026-11-30T10:43:48.360Z",
     "postedAt": "2026-11-30T10:44:01.256Z"
+  },
+  {
+    "contentId": "pcd5bx1iwnk3hs17wtfwyv4cm",
+    "source": "dmmtv",
+    "variant": "other",
+    "title": "ポップパップポルターズ",
+    "body": "響きだけでポップでちょっと騒がしい予感がする、タイトルのインパクトがもう強い。",
+    "imageUrl": "",
+    "url": "https://al.dmm.com/?lurl=https%3A%2F%2Ftv.dmm.com%2Fvod%2Fdetail%2F%3Ftitle%3D224achoq2cz0gb98gfvjfa3d%26season%3Dpcd5bx1iwnk3hs17wtfwyv4cm&af_id=peeyew-990&ch=api",
+    "category": "映画",
+    "reviewAverage": 2,
+    "reviewCount": 1,
+    "genres": [
+      "映画"
+    ],
+    "status": "posted",
+    "created": "2026-11-30T23:55:04.625Z",
+    "postedAt": "2026-11-30T23:55:18.252Z"
   }
 ]
