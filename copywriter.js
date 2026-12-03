@@ -40,15 +40,24 @@ const SOURCE_PROMPT = {
     extra: '',
   },
   rakuten: {
-    intro: `対象は楽天市場の商品（日用品・ペット用品・本など、季節を問わず使えるもの）。
-投稿は画像なしのテキストのみの場合があるため、本文だけで「どんな商品で、どんな場面で便利そうか」が
-伝わるようにします（商品名は長ければ要点だけに短縮してよい）。リンクは別のリプライに付きます。`,
-    length: `日本語で、60〜140文字程度（長くても160文字を超えない）`,
-    extra: `- 渡された商品情報（商品名・価格・ジャンル）に書かれていない仕様・効果・効能・数値・受賞歴を創作しない
-- 「最安」「No.1」「絶対」「必ず効く」等の断定・最上級表現や、医薬的な効能の示唆をしない
-- 価格は変動し得るため、価格を書く場合は「◯◯円前後」程度にとどめる（書かなくてもよい）`,
+    intro: `対象は楽天市場の人気ランキングに入っている商品（キッチン用品・日用品雑貨など）。
+投稿は画像なしのテキストのみの場合があるため、本文だけでどんな商品かが分かるようにします
+（商品名は長ければ要点だけに短縮してよい）。リンクは別のリプライに付きます。`,
+    length: `日本語で、40〜120文字程度（長くても140文字を超えない）`,
+    extra: `- 書いてよいのは、商品の種類・特徴・サイズや仕様など商品名から確認できる事実と、楽天市場の人気ランキングに入っているという事実だけ
+- 商品名に書かれていない仕様・数値・用途・受賞歴を創作しない
+- 商品名にない製法・素材の特徴・質感・雰囲気・使う場面・向いている人を、一般知識や推測で足さない。書けることが少なければ短くてよい
+- 自分が買った・使った・試した・届いたなどの体験談や、使った人のような感想（便利だった、助かる、手放せない、うれしい等）を書かない
+- 効能・効果・改善・予防・解消などの断定や示唆をしない（健康・美容・衛生に関する働きに触れない）
+- 価格・割引額・割引率・クーポン・ポイント倍率・送料・期間や数量の限定など、金額や購入条件を一切書かない（商品名に含まれていても書かない）
+- 順位（1位など）、「最安」「No.1」「大人気」「絶対」などの断定・最上級表現を書かない`,
   },
 };
+
+// 楽天向けの文体。事実の紹介にとどめるため、感想・つぶやき調を求めるDMM向けの指示は使わない
+const RAKUTEN_TONE = `## 文体
+自然な日本語で、商品の事実を落ち着いて紹介する。感想・体験・呼びかけを入れず、購入を押し付けない。
+直近の投稿例が渡された場合は、書き出しと語尾を変える。`;
 
 // DMM TVの他ジャンル枠(mode='other')だけに追加する指示。アニメ枠(latest/popular)のプロンプトは変えない
 const STRICT_EXTRA = `- 渡された情報（作品名と、渡された場合はその評価）に無い内容を書かない。あらすじ・設定・舞台・登場人物・出演者・制作陣・元ネタ・パロディ元・原作・受賞歴などを、推測でも断定でも書かない
@@ -66,7 +75,7 @@ const STRICT_EXTRA = `- 渡された情報（作品名と、渡された場合�
 function buildSystemPrompt(ngWords, source, strict = false) {
   const cfg = source === 'rakuten' ? SOURCE_PROMPT.rakuten : SOURCE_PROMPT.dmm;
   const extra = strict ? [cfg.extra, STRICT_EXTRA].filter(Boolean).join('\n') : cfg.extra;
-  return `あなたはThreadsのアフィリエイト投稿の本文だけを書くコピーライターです。
+  const head = `あなたはThreadsのアフィリエイト投稿の本文だけを書くコピーライターです。
 ${cfg.intro}
 
 ## 絶対条件
@@ -75,7 +84,9 @@ ${cfg.intro}
 - URLは含めない（リンクは投稿システム側で本文末尾に機械的に付与するため）
 - 広告表記【PR】は付けない（投稿システム側で機械的に付与するため）
 - 次のNGワードや、それを想起させる表現は絶対に使わない: ${ngWords.join('、')}
-- 際どい表現で規約に触れそうな場合は無難な表現に倒す${extra ? `\n${extra}` : ''}
+- 際どい表現で規約に触れそうな場合は無難な表現に倒す${extra ? `\n${extra}` : ''}`;
+  if (source === 'rakuten') return `${head}\n\n${RAKUTEN_TONE}`;
+  return `${head}
 
 ## 人間らしさ（最重要）
 実際に商品ページを見た人が思わず一言つぶやいたような、ラフで揺れのある短文にする。
@@ -112,9 +123,16 @@ function buildUserPrompt({ source, mediaLabel, title, genres, price, strict = fa
     ? recentBodies.map((b, i) => `${i + 1}. ${b}`).join('\n')
     : '(まだ投稿履歴なし)';
 
+  // 楽天は価格を渡さない（本文に金額を書かせないため）
+  const detail = strict
+    ? formatReviewLine(review)
+    : source === 'rakuten'
+      ? `ランキング: 楽天市場の${genreText}の人気ランキングに掲載中`
+      : `ジャンル: ${genreText}\n価格情報: ${price ?? '不明'}`;
+
   return `媒体: ${mediaLabel}
 ${noun}名: ${title}
-${strict ? formatReviewLine(review) : `ジャンル: ${genreText}\n価格情報: ${price ?? '不明'}`}
+${detail}
 
 直近の投稿本文（この言い回し・型を繰り返さないこと）:
 ${recentText}
@@ -151,8 +169,33 @@ export function loadRecentBodies(postsFile = './posts.json', limit = RECENT_HIST
   }
 }
 
+const RAKUTEN_FALLBACK = '楽天市場の人気ランキングに入っている商品です。仕様はリンク先で確認できます。';
+
+// 楽天の本文に入れてはいけない表現。プロンプトの指示漏れを機械的に止める
+const RAKUTEN_BANNED = [
+  ['体験談・感想', /使っ(て|た)|使い始め|買っ(て|た)|購入し|試し(て|た)|届い(て|た)|リピ|愛用|手放せ|重宝|気に入っ|助か(る|っ|り)|ありがた|嬉し|うれし|そわそわ|おすすめしたい/],
+  ['効能・効果', /効く|効き目|効果|効能|改善|予防|解消|軽減|治(る|す|療)|健康|美容|美肌|抗菌|除菌|殺菌|消臭|防臭|ダイエット|痩せ|疲れ|安眠|快眠|血行|免疫|ケア/],
+  ['金額・条件', /[0-9０-９][0-9０-９,，]*\s*(円|%|％|倍|pt)|[￥¥]|割引|値引|OFF|クーポン|ポイント|セール|特価|お得|お買い得|安い|格安|価格|値段|無料|送料|半額|限定|今だけ|コスパ/i],
+  ['断定・最上級', /最安|最高|最強|No\.?\s*1|ナンバーワン|[0-9０-９一二三]+位|大人気|絶対|必ず|累計|受賞/i],
+];
+
+export function findRakutenViolations(text, title) {
+  const issues = RAKUTEN_BANNED.flatMap(([type, pattern]) => {
+    const m = String(text).match(pattern);
+    return m ? [`${type}(${m[0]})`] : [];
+  });
+  // 数字は商品名にあるものだけ許可（仕様の創作を防ぐ）
+  const nums = s => String(s).normalize('NFKC').replace(/(\d),(\d{3})/g, '$1$2').match(/\d+(?:\.\d+)?/g) || [];
+  const titleNums = new Set(nums(title));
+  const extra = nums(text).filter(n => !titleNums.has(n));
+  if (extra.length) issues.push(`商品名にない数字(${extra.join(',')})`);
+  return issues;
+}
+
 // 機械的フォールバック用の固定テンプレ（Claude API呼び出しが失敗した場合のみ使用）
 export function fallbackBody(source, title, maxLen = 40) {
+  // 楽天の商品名はクーポン額や効能の語を含み得るため、本文に引用しない
+  if (source === 'rakuten') return RAKUTEN_FALLBACK;
   const label = MEDIA_LABEL[source] || source;
   return `【${label}】${title.slice(0, maxLen)}`;
 }
@@ -258,6 +301,20 @@ export async function generateBody(product, recentBodies) {
   }
 
   let text = await requestOnce();
+
+  // 楽天: 禁止表現があれば1回だけ書き直させ、残る場合はエラーにして呼び出し元の定型文に任せる
+  if (product.source === 'rakuten') {
+    const issues = findRakutenViolations(text, product.title);
+    if (issues.length) {
+      console.log(`copywriter: 再生成します(${issues.join(' / ')})`);
+      messages.push({ role: 'assistant', content: text });
+      messages.push({ role: 'user', content: `次の禁止表現が含まれています: ${issues.join('、')}。これらを使わず、出力は本文のみで書き直してください。` });
+      text = await requestOnce();
+      const still = findRakutenViolations(text, product.title);
+      if (still.length) throw new Error(`copywriter: 再生成後も禁止表現が残りました(${still.join(' ')})`);
+    }
+    return { text, usage };
+  }
 
   // 直近投稿と同じ口癖が混入していたら、会話を継続して1回だけ言い換えさせる
   // （プロンプト指示だけでは防ぎきれなかったため機械的なガードとして追加）
