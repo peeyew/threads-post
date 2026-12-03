@@ -40,6 +40,7 @@ jobs:
           RAKUTEN_APPLICATION_ID: ${{ secrets.RAKUTEN_APPLICATION_ID }}
           RAKUTEN_ACCESS_KEY: ${{ secrets.RAKUTEN_ACCESS_KEY }}
           RAKUTEN_AFFILIATE_ID: ${{ secrets.RAKUTEN_AFFILIATE_ID }}
+          RAKUTEN_REFERER: http://133.167.35.76.nip.io/
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
       - name: Threads投稿
         run: node post-threads.js
@@ -52,7 +53,8 @@ jobs:
           # 本番投稿を始める時は、このデフォルトを'0'に変更する
           DRY_RUN: ${{ inputs.dry_run || '1' }}
       - name: posts.json/posted-ids.jsonの変更をコミット
-        if: always()
+        # DRY_RUNではコミットしない(公開リポジトリにアフィリエイトURL入りのpendingを残さない)
+        if: always() && (inputs.dry_run || '1') == '0'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"

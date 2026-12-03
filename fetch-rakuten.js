@@ -80,7 +80,7 @@ async function fetchPage(page) {
   if (GENRE_ID) params.set('genreId', GENRE_ID);
 
   const res = await fetch(`${ENDPOINT}?${params}`, {
-    headers: { accessKey: ACCESS_KEY, Referer: REFERER },
+    headers: { accessKey: ACCESS_KEY, Referer: REFERER, Origin: REFERER },
   });
   const text = await res.text();
   let data;
