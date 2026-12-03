@@ -1,11 +1,11 @@
 name: 楽天 Threads自動投稿
 
-# 最初はworkflow_dispatch（DRY_RUN既定）のみ。DRY_RUNで問題なければ下のscheduleを有効化する。
+# scheduleは本番投稿、workflow_dispatchはDRY_RUNが既定。
 # 1日1回(12:30 JST)から始め、慣れたら1日3回(9:00 / 15:00 / 22:00 JST)に増やす場合は、
 # 該当行のコメントを外す（UTC表記。JST-9時間）。
 on:
-  # schedule:
-  #   - cron: '30 3 * * *'   # 12:30 JST  ← 初期運用（1日1回）
+  schedule:
+    - cron: '30 3 * * *'   # 12:30 JST  ← 初期運用（1日1回）
   #   # 1日3回運用に切り替える場合は上の行を消して、以下3行を有効化する
   #   - cron: '0 0 * * *'    # 09:00 JST
   #   - cron: '0 6 * * *'    # 15:00 JST
@@ -29,9 +29,9 @@ jobs:
   post:
     runs-on: ubuntu-latest
     env:
-      # schedule実行時はinputsが空になるため、未指定ならDRY_RUN=1に倒す（誤投稿防止）。
-      # 本番投稿を始める時は、このデフォルトを'0'に変更する(投稿とコミットの両方がこの値を見る)
-      DRY_RUN: ${{ inputs.dry_run || '1' }}
+      # schedule実行は本番投稿('0')。手動実行は未指定ならDRY_RUN=1に倒す（誤投稿防止）。
+      # 取得・投稿・コミットの全工程がこの値を見る
+      DRY_RUN: ${{ github.event_name == 'schedule' && '0' || (inputs.dry_run || '1') }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
