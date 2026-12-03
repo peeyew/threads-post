@@ -34,15 +34,13 @@ jobs:
         with:
           node-version: '20'
       - run: npm install
-      # TODO: fetch-rakuten.jsは楽天の現行API仕様（エンドポイント/accessKey/Referer）と
-      # 画像利用規約の確認後に追加する。追加したらこのステップを有効化する。
-      # - name: 楽天商品を1件取得
-      #   run: node fetch-rakuten.js
-      #   env:
-      #     RAKUTEN_APPLICATION_ID: ${{ secrets.RAKUTEN_APPLICATION_ID }}
-      #     RAKUTEN_ACCESS_KEY: ${{ secrets.RAKUTEN_ACCESS_KEY }}
-      #     RAKUTEN_AFFILIATE_ID: ${{ secrets.RAKUTEN_AFFILIATE_ID }}
-      #     ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      - name: 楽天商品を1件取得
+        run: node fetch-rakuten.js
+        env:
+          RAKUTEN_APPLICATION_ID: ${{ secrets.RAKUTEN_APPLICATION_ID }}
+          RAKUTEN_ACCESS_KEY: ${{ secrets.RAKUTEN_ACCESS_KEY }}
+          RAKUTEN_AFFILIATE_ID: ${{ secrets.RAKUTEN_AFFILIATE_ID }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
       - name: Threads投稿
         run: node post-threads.js
         env:
