@@ -28,6 +28,10 @@ concurrency:
 jobs:
   post:
     runs-on: ubuntu-latest
+    env:
+      # schedule実行時はinputsが空になるため、未指定ならDRY_RUN=1に倒す（誤投稿防止）。
+      # 本番投稿を始める時は、このデフォルトを'0'に変更する(投稿とコミットの両方がこの値を見る)
+      DRY_RUN: ${{ inputs.dry_run || '1' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -49,12 +53,9 @@ jobs:
           THREADS_ACCESS_TOKEN: ${{ secrets.THREADS_ACCESS_TOKEN }}
           GAS_ENDPOINT: ${{ secrets.GAS_ENDPOINT }}
           POST_SOURCE: rakuten
-          # schedule実行時はinputsが空になるため、未指定ならDRY_RUN=1に倒す（誤投稿防止）。
-          # 本番投稿を始める時は、このデフォルトを'0'に変更する
-          DRY_RUN: ${{ inputs.dry_run || '1' }}
       - name: posts.json/posted-ids.jsonの変更をコミット
         # DRY_RUNではコミットしない(公開リポジトリにアフィリエイトURL入りのpendingを残さない)
-        if: always() && (inputs.dry_run || '1') == '0'
+        if: always() && env.DRY_RUN != '1' && env.DRY_RUN != 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
