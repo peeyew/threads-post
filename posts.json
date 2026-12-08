@@ -2961,5 +2961,23 @@
     "status": "posted",
     "created": "2026-12-08T14:48:43.563Z",
     "postedAt": "2026-12-08T14:48:51.735Z"
+  },
+  {
+    "contentId": "4bkt0v8smpocf9zrkqkf24m9",
+    "source": "dmmtv",
+    "variant": "other",
+    "title": "魍魎の匣",
+    "body": "箱の中身、タイトルだけでずっしり重い気配がする。開けるの怖いやつ。",
+    "imageUrl": "",
+    "url": "https://al.dmm.com/?lurl=https%3A%2F%2Ftv.dmm.com%2Fvod%2Fdetail%2F%3Ftitle%3Dewqy7akny6z4a5uiizd62pra9%26season%3D4bkt0v8smpocf9zrkqkf24m9&af_id=peeyew-990&ch=api",
+    "category": "映画",
+    "reviewAverage": 4.33,
+    "reviewCount": 6,
+    "genres": [
+      "映画"
+    ],
+    "status": "posted",
+    "created": "2026-12-08T22:12:37.051Z",
+    "postedAt": "2026-12-08T22:12:53.609Z"
   }
 ]
