@@ -3395,5 +3395,23 @@
     "status": "posted",
     "created": "2026-12-15T23:42:42.269Z",
     "postedAt": "2026-12-15T23:42:51.529Z"
+  },
+  {
+    "contentId": "cmf3m7vhgk5r9um27hsienpni",
+    "source": "dmmtv",
+    "variant": "other",
+    "title": "映画 妖怪ウォッチ　誕生の秘密だニャン！",
+    "body": "誕生の秘密、知ったら誰かに話したくなるタイプのやつな気がする。",
+    "imageUrl": "",
+    "url": "https://al.dmm.com/?lurl=https%3A%2F%2Ftv.dmm.com%2Fvod%2Fdetail%2F%3Ftitle%3Dcmf3m7vhgk5r9um27hsienpni%26season%3Dcmf3m7vhgk5r9um27hsienpni&af_id=peeyew-990&ch=api",
+    "category": "映画",
+    "reviewAverage": 5,
+    "reviewCount": 3,
+    "genres": [
+      "映画"
+    ],
+    "status": "posted",
+    "created": "2026-12-16T04:56:16.886Z",
+    "postedAt": "2026-12-16T04:56:28.551Z"
   }
 ]
