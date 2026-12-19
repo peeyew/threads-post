@@ -3643,5 +3643,23 @@
     "status": "posted",
     "created": "2026-12-19T09:34:22.472Z",
     "postedAt": "2026-12-19T09:34:31.859Z"
+  },
+  {
+    "contentId": "tj8q65tf7bmoxv12s7c5tvnpt",
+    "source": "dmmtv",
+    "variant": "other",
+    "title": "グラぱらっ！",
+    "body": "「グラぱらっ！」てタイトル、語感だけでテンション上がる人いそう。",
+    "imageUrl": "",
+    "url": "https://al.dmm.com/?lurl=https%3A%2F%2Ftv.dmm.com%2Fvod%2Fdetail%2F%3Ftitle%3Drwhtfyivd08r6vd2rouiat6r6%26season%3Dtj8q65tf7bmoxv12s7c5tvnpt&af_id=peeyew-990&ch=api",
+    "category": "映画",
+    "reviewAverage": 3.38,
+    "reviewCount": 8,
+    "genres": [
+      "映画"
+    ],
+    "status": "posted",
+    "created": "2026-12-19T15:40:55.716Z",
+    "postedAt": "2026-12-19T15:41:11.508Z"
   }
 ]
